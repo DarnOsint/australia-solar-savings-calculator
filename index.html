@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free Australian solar panel savings calculator for 2025. Estimate annual generation, bill savings, feed-in tariff income, STC rebate, and payback period for QLD, NSW, VIC, SA, WA, TAS, NT, ACT." />
+  <meta name="keywords" content="solar calculator australia, solar savings calculator, solar payback period, STC rebate calculator, feed-in tariff australia, solar panel cost australia 2025" />
+  <meta name="author" content="DarnOsint" />
+  <meta property="og:title" content="Solar Panel Calculator Australia 2025 | Savings and Payback Period Tool" />
+  <meta property="og:description" content="Free tool to calculate your solar panel savings, payback period, STC rebate, and 25-year returns using real 2025 Australian data." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/australia-solar-savings-calculator" />
+  <title>Solar Panel Calculator Australia 2025 | Savings and Payback Period Tool</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">☀️</span>
+          <span class="logo-text">SolarCalc <span class="logo-au">Australia</span></span>
+        </div>
+        <div class="header-badge">2025 Data</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Solar Panel Savings Calculator</h1>
+      <p class="hero-subtitle">
+        Calculate your real 2025 savings, payback period, STC rebate, and 25-year returns —
+        using state-specific Australian solar data. Free. Instant. No sign-up.
+      </p>
+      <div class="hero-states">
+        <span class="state-pill">QLD</span>
+        <span class="state-pill">NSW</span>
+        <span class="state-pill">VIC</span>
+        <span class="state-pill">SA</span>
+        <span class="state-pill">WA</span>
+        <span class="state-pill">TAS</span>
+        <span class="state-pill">NT</span>
+        <span class="state-pill">ACT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <main class="main-content">
+    <div class="container">
+      <div class="app-grid">
+
+        <!-- Calculator Panel -->
+        <section class="calc-panel" aria-label="Solar Calculator Inputs">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="panel-icon">⚡</span> Your Solar Details
+            </h2>
+            <p class="panel-subtitle">Fill in your details — defaults are pre-set for your state.</p>
+          </div>
+
+          <form id="solar-form" novalidate>
+
+            <!-- State -->
+            <div class="form-group">
+              <label class="form-label" for="state">
+                State / Territory
+                <span class="label-required">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="state" name="state" class="form-select" required>
+                  <option value="">Select your state…</option>
+                  <option value="QLD">Queensland (QLD)</option>
+                  <option value="NSW">New South Wales (NSW)</option>
+                  <option value="VIC">Victoria (VIC)</option>
+                  <option value="SA">South Australia (SA)</option>
+                  <option value="WA">Western Australia (WA)</option>
+                  <option value="TAS">Tasmania (TAS)</option>
+                  <option value="NT">Northern Territory (NT)</option>
+                  <option value="ACT">Australian Capital Territory (ACT)</option>
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+              <p class="form-hint" id="state-hint"></p>
+            </div>
+
+            <!-- Daily Usage -->
+            <div class="form-group">
+              <label class="form-label" for="daily-usage">
+                Daily Electricity Usage
+                <span class="label-unit">kWh/day</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="daily-usage"
+                  name="daily-usage"
+                  class="form-input"
+                  min="1"
+                  max="200"
+                  step="0.5"
+                  value="20"
+                  placeholder="e.g. 20"
+                />
+                <span class="input-suffix">kWh</span>
+              </div>
+              <p class="form-hint">Average Australian home uses 15–25 kWh/day.</p>
+            </div>
+
+            <!-- System Size -->
+            <div class="form-group">
+              <label class="form-label" for="system-size">
+                System Size
+                <span class="label-unit" id="system-size-display">6.6 kW</span>
+              </label>
+              <div class="slider-wrapper">
+                <span class="slider-min">3 kW</span>
+                <input
+                  type="range"
+                  id="system-size"
+                  name="system-size"
+                  class="form-slider"
+                  min="3"
+                  max="13.3"
+                  step="0.1"
+                  value="6.6"
+                />
+                <span class="slider-max">13.3 kW</span>
+              </div>
+              <div class="slider-ticks">
+                <span>3</span><span>5</span><span>6.6</span><span>10</span><span>13.3</span>
+              </div>
+              <p class="form-hint">Most Australian homes install 6.6 kW (the most popular size in 2025).</p>
+            </div>
+
+            <!-- Electricity Rate -->
+            <div class="form-group">
+              <label class="form-label" for="elec-rate">
+                Current Electricity Rate
+                <span class="label-unit">c/kWh</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="elec-rate"
+                  name="elec-rate"
+                  class="form-input"
+                  min="1"
+                  max="100"
+                  step="0.1"
+                  value="30"
+                  placeholder="e.g. 30"
+                />
+                <span class="input-suffix">¢/kWh</span>
+              </div>
+              <p class="form-hint" id="rate-hint">Select your state above to auto-fill the 2025 average rate.</p>
+            </div>
+
+            <!-- Feed-in Tariff -->
+            <div class="form-group">
+              <label class="form-label" for="fit">
+                Feed-in Tariff (FiT)
+                <span class="label-unit">c/kWh</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="fit"
+                  name="fit"
+                  class="form-input"
+                  min="0"
+                  max="50"
+                  step="0.1"
+                  value="6"
+                  placeholder="e.g. 6"
+                />
+                <span class="input-suffix">¢/kWh</span>
+              </div>
+              <p class="form-hint" id="fit-hint">What your retailer pays you for exported solar energy.</p>
+            </div>
+
+            <!-- System Cost -->
+            <div class="form-group">
+              <label class="form-label" for="system-cost">
+                System Cost (Before Rebate)
+                <span class="label-unit">AUD $</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-prefix">$</span>
+                <input
+                  type="number"
+                  id="system-cost"
+                  name="system-cost"
+                  class="form-input has-prefix"
+                  min="1000"
+                  max="50000"
+                  step="100"
+                  value="7000"
+                  placeholder="e.g. 7000"
+                />
+              </div>
+              <p class="form-hint">Average installed cost for 6.6 kW system in 2025 is $5,000–$9,000.</p>
+            </div>
+
+            <!-- Self-Consumption Toggle -->
+            <div class="form-group">
+              <label class="form-label">Usage Pattern</label>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="usage-pattern" value="standard" checked />
+                  <div class="radio-content">
+                    <span class="radio-title">Standard (No Battery)</span>
+                    <span class="radio-desc">30% self-consumed · 70% exported</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="usage-pattern" value="battery" />
+                  <div class="radio-content">
+                    <span class="radio-title">With Home Battery</span>
+                    <span class="radio-desc">70% self-consumed · 30% exported</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="usage-pattern" value="daytime" />
+                  <div class="radio-content">
+                    <span class="radio-title">Daytime User</span>
+                    <span class="radio-desc">50% self-consumed · 50% exported</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="calc-btn" id="calc-btn">
+              <span class="btn-icon">☀️</span>
+              Calculate My Solar Savings
+            </button>
+          </form>
+        </section>
+
+        <!-- Results Panel -->
+        <section class="results-panel" id="results-panel" aria-label="Solar Savings Results" aria-live="polite">
+          <div class="results-placeholder" id="results-placeholder">
+            <div class="placeholder-icon">🌞</div>
+            <h3>Your results will appear here</h3>
+            <p>Fill in your details on the left and click <strong>Calculate</strong> to see your personalised solar savings estimate.</p>
+            <div class="placeholder-features">
+              <div class="placeholder-feature">✓ Annual generation estimate</div>
+              <div class="placeholder-feature">✓ Bill savings breakdown</div>
+              <div class="placeholder-feature">✓ STC rebate calculation</div>
+              <div class="placeholder-feature">✓ Payback period</div>
+              <div class="placeholder-feature">✓ 25-year savings projection</div>
+            </div>
+          </div>
+
+          <div class="results-content" id="results-content" hidden>
+
+            <!-- Summary Cards -->
+            <div class="results-header">
+              <h2 class="results-title">
+                <span class="results-icon">⚡</span>
+                Your Solar Savings Estimate
+              </h2>
+              <p class="results-state-label" id="results-state-label"></p>
+            </div>
+
+            <div class="summary-cards">
+              <div class="summary-card card-generation">
+                <div class="card-icon">🔆</div>
+                <div class="card-value" id="card-annual-gen">—</div>
+                <div class="card-label">Annual Generation</div>
+                <div class="card-sub">kWh per year</div>
+              </div>
+              <div class="summary-card card-savings">
+                <div class="card-icon">💰</div>
+                <div class="card-value" id="card-annual-savings">—</div>
+                <div class="card-label">Annual Bill Savings</div>
+                <div class="card-sub">per year</div>
+              </div>
+              <div class="summary-card card-payback">
+                <div class="card-icon">📅</div>
+                <div class="card-value" id="card-payback">—</div>
+                <div class="card-label">Payback Period</div>
+                <div class="card-sub">years</div>
+              </div>
+              <div class="summary-card card-25yr">
+                <div class="card-icon">📈</div>
+                <div class="card-value" id="card-25yr">—</div>
+                <div class="card-label">25-Year Net Savings</div>
+                <div class="card-sub">after system cost</div>
+              </div>
+            </div>
+
+            <!-- Detailed Breakdown -->
+            <div class="breakdown-section">
+              <h3 class="breakdown-title">Detailed Breakdown</h3>
+              <div class="breakdown-grid">
+                <div class="breakdown-item">
+                  <span class="breakdown-label">System Size</span>
+                  <span class="breakdown-value" id="bd-system-size">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Peak Sun Hours (daily avg)</span>
+                  <span class="breakdown-value" id="bd-peak-sun">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Annual Generation</span>
+                  <span class="breakdown-value" id="bd-annual-gen">—</span>
+                </div>
+                <div class="breakdown-item highlight">
+                  <span class="breakdown-label">Self-Consumed (offset)</span>
+                  <span class="breakdown-value" id="bd-self-consumed">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Exported to Grid</span>
+                  <span class="breakdown-value" id="bd-exported">—</span>
+                </div>
+                <div class="breakdown-item highlight">
+                  <span class="breakdown-label">Offset Savings</span>
+                  <span class="breakdown-value positive" id="bd-offset-savings">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Feed-in Tariff Income</span>
+                  <span class="breakdown-value positive" id="bd-fit-income">—</span>
+                </div>
+                <div class="breakdown-item highlight total-row">
+                  <span class="breakdown-label">Total Annual Savings</span>
+                  <span class="breakdown-value positive" id="bd-total-savings">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">System Cost (gross)</span>
+                  <span class="breakdown-value" id="bd-system-cost">—</span>
+                </div>
+                <div class="breakdown-item highlight">
+                  <span class="breakdown-label">STC Rebate Estimate</span>
+                  <span class="breakdown-value positive" id="bd-stc-rebate">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Net System Cost (after rebate)</span>
+                  <span class="breakdown-value" id="bd-net-cost">—</span>
+                </div>
+                <div class="breakdown-item highlight total-row">
+                  <span class="breakdown-label">Payback Period</span>
+                  <span class="breakdown-value amber" id="bd-payback">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">10-Year Gross Savings</span>
+                  <span class="breakdown-value positive" id="bd-10yr">—</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">25-Year Gross Savings</span>
+                  <span class="breakdown-value positive" id="bd-25yr-gross">—</span>
+                </div>
+                <div class="breakdown-item highlight total-row">
+                  <span class="breakdown-label">25-Year Net Savings (after cost)</span>
+                  <span class="breakdown-value positive large" id="bd-25yr-net">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STC Info -->
+            <div class="stc-info-box" id="stc-info-box">
+              <div class="stc-info-header">
+                <span class="stc-icon">🏷️</span>
+                <strong>STC Rebate Explained</strong>
+              </div>
+              <p id="stc-info-text"></p>
+            </div>
+
+            <!-- 25-Year Chart -->
+            <div class="chart-section">
+              <h3 class="chart-title">25-Year Cumulative Savings Projection</h3>
+              <p class="chart-subtitle">Net savings after subtracting the system cost (net cost after STC rebate)</p>
+              <div class="chart-container" id="chart-container">
+                <canvas id="savings-chart" aria-label="25-year cumulative savings chart"></canvas>
+                <div class="chart-y-axis" id="chart-y-axis"></div>
+                <div class="chart-bars" id="chart-bars"></div>
+                <div class="chart-x-axis" id="chart-x-axis"></div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item legend-negative">▮ In debt (pre-payback)</span>
+                <span class="legend-item legend-positive">▮ Net profit (post-payback)</span>
+              </div>
+            </div>
+
+            <!-- Assumptions -->
+            <div class="assumptions-box">
+              <h4 class="assumptions-title">Assumptions & Notes</h4>
+              <ul class="assumptions-list">
+                <li>Annual generation uses 0.8 efficiency/degradation factor (accounts for inverter losses, panel degradation, shading, soiling).</li>
+                <li>Self-consumption and export split depends on your usage pattern selection above.</li>
+                <li>STC rebate is an estimate using 2025 deeming period (10 years remaining to 2030) and ~$39/STC market price. Actual rebate applied at point of sale by installer.</li>
+                <li>Savings assume electricity rates and feed-in tariffs remain constant. Rates may change annually.</li>
+                <li>25-year projection does not account for rate inflation or panel degradation beyond the 0.8 factor.</li>
+                <li>This calculator is for estimation purposes only. Obtain a quote from a CEC-accredited installer for accurate figures.</li>
+              </ul>
+            </div>
+
+            <!-- Donate CTA -->
+            <div class="donate-box">
+              <div class="donate-header">
+                <span class="donate-heart">💖</span>
+                <strong>Was this tool helpful?</strong>
+              </div>
+              <p>This calculator is 100% free with no ads. If it saved you time or money, please consider a small donation to keep it running.</p>
+              <div class="donate-addresses">
+                <div class="donate-address">
+                  <span class="donate-coin">₿ BTC</span>
+                  <code class="donate-code">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+                </div>
+                <div class="donate-address">
+                  <span class="donate-coin">◎ SOL</span>
+                  <code class="donate-code">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+                </div>
+              </div>
+              <p class="donate-thanks">Thank you! 🙏</p>
+            </div>
+
+            <button class="recalc-btn" id="recalc-btn">
+              ← Adjust My Inputs
+            </button>
+          </div>
+        </section>
+
+      </div><!-- /.app-grid -->
+    </div><!-- /.container -->
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 class="faq-q">How accurate is this calculator?</h3>
+          <p class="faq-a">This calculator uses real 2025 Australian state-level solar irradiance data, current electricity tariffs, and the official STC calculation method. It provides a reliable ballpark estimate. For binding quotes, always consult a CEC-accredited installer.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">What is an STC rebate?</h3>
+          <p class="faq-a">Small-scale Technology Certificates (STCs) are a federal government incentive that reduces your upfront solar cost. In 2025, there are 10 years remaining in the deeming period (scheme ends 2030). Installers typically apply the rebate as a point-of-sale discount.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">What does "self-consumption" mean?</h3>
+          <p class="faq-a">Self-consumption is the portion of solar energy you use directly in your home, avoiding grid electricity purchase. The remainder is "exported" to the grid, earning you a feed-in tariff credit. Higher self-consumption = greater savings per kWh.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">What is a feed-in tariff (FiT)?</h3>
+          <p class="faq-a">A feed-in tariff is the rate your electricity retailer pays you for every kWh of surplus solar energy you export to the grid. Rates vary by state and retailer — always check your bill or retailer website for your exact rate.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">What system size is best for me?</h3>
+          <p class="faq-a">For most Australian homes (15–25 kWh/day usage), a 6.6 kW system is the most popular choice in 2025 — it maximises the 5 kW inverter limit and balances cost with output. Larger homes or EV owners may benefit from 10–13.3 kW systems.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">Should I add a battery?</h3>
+          <p class="faq-a">A battery increases self-consumption (from ~30% to ~70%) but adds significant cost ($8,000–$15,000). It's most valuable if your feed-in tariff is very low (under 5c) or you have time-of-use tariffs with high peak rates. Use the "With Home Battery" option above to compare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">☀️</span>
+          <span>SolarCalc Australia</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/DarnOsint/australia-solar-savings-calculator" target="_blank" rel="noopener">GitHub</a>
+          <span>·</span>
+          <a href="https://github.com/DarnOsint/australia-solar-savings-calculator/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </div>
+        <p class="footer-disclaimer">
+          For estimation purposes only. Consult a CEC-accredited installer for accurate quotes.<br>
+          Data current as of 2025. &copy; 2025 DarnOsint.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
